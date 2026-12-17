@@ -99,7 +99,9 @@ def test_install_docs_bind_public_coordinate_and_passive_extra() -> None:
         assert "Harness `v1.4.0`" in text
         assert "passive `router` extra" in text
     assert "they do not include the passive-import repair" in readme
-    assert "A new Harness release must update that" in readme
+    assert 'agentic-security-harness[router]==1.14.2' in readme
+    assert "Published Harness `1.14.2` pins" in readme
+    assert "Published Harness `1.14.2` pins" in roadmap
     assert "agentic-llm-router==0.2.1" in readme
     assert "generic PyPI name `llm-router` belongs to another project" in readme
     assert "contract_only" in roadmap

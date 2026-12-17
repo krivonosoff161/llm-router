@@ -74,9 +74,13 @@ python -m pip install agentic-llm-router==0.2.1
 
 For editable development use `python -m pip install -e .[dev]`. Requires **Python 3.9+**.
 CI builds and audits the exact installed wheel on Linux and Windows. Historical
-Harness `v1.4.0` and `v1.5.0` use Router `0.2.0` for their passive `router` extra;
-they do not include the passive-import repair. A new Harness release must update that
-pin after Router `0.2.1` is published. Installation does not configure credentials,
+Harness `v1.4.0` and `v1.5.0` used Router `0.2.0` for their passive `router` extra;
+they do not include the passive-import repair. Published Harness `1.14.2` pins
+`agentic-llm-router==0.2.1`. To install the current paired packages instead of
+Router alone, use `python -m pip install "agentic-security-harness[router]==1.14.2"`.
+See the [Harness companion guide](https://github.com/krivonosoff161/agentic-security-harness/blob/v1.14.2/docs/companion-extensions.md)
+and [package extras](https://github.com/krivonosoff161/agentic-security-harness/blob/v1.14.2/pyproject.toml)
+for the exact release pin. Installation does not configure credentials,
 choose a provider, or make a provider call.
 
 Version `0.2.1` packages the passive-import repair from PR #12: ordinary package import
