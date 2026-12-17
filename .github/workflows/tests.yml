@@ -6,6 +6,9 @@ on:
   pull_request:
     branches: [main, "codex/ecosystem-doc-convergence"]
 
+permissions:
+  contents: read
+
 jobs:
   test:
     name: ${{ matrix.check-name }}
