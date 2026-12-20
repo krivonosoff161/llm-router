@@ -30,6 +30,7 @@ def test_public_contract_artifacts_do_not_expand_runtime_authority() -> None:
     assert "operational_authority=none" in docs
     assert '"operational_authority"' in schema
     assert '"const": "none"' in schema
-    assert "provider calls require fresh explicit authority" in (
-        ROOT / "AGENTS.md"
-    ).read_text(encoding="utf-8")
+    text = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
+    mapping = json.loads(text.split("```json\n", 1)[1].split("```", 1)[0])
+    assert mapping["provider_authorization"] == "external_to_this_map"
+    assert mapping["grants"] == []
